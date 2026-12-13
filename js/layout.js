@@ -53,7 +53,6 @@
   if (footer) {
     const year = new Date(cfg.campStartISO).getFullYear();
     const footerLinks = cfg.nav
-      .filter(item => item.href !== "./staff.html")
       .map(item => `<li><a href="${item.href}">${item.text}</a></li>`)
       .join("");
     footer.outerHTML = `
