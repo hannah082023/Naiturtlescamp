@@ -145,6 +145,51 @@ h1, h2, h3, h4 {
   text-transform: uppercase;
 }
 
+/* 即將抵達（漫畫分格 + 綠色點綴） */
+.arriving {
+  --green: rgb(141 155 74);
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: .5em;
+  width: fit-content; max-width: 100%;
+  margin: var(--s4) auto;
+  padding: 1.4em 2em 1.2em;
+  background: var(--paper-light);
+  border: var(--line); border-radius: var(--radius);
+  box-shadow: 5px 5px 0 var(--green);
+  text-align: center;
+}
+.arriving__tag {
+  position: absolute; top: 0; left: 50%;
+  transform: translate(-50%, -55%) rotate(-3deg);
+  padding: 2px 12px;
+  font: 700 12px/1.4 var(--font-sans); letter-spacing: .2em;
+  color: var(--paper-light); background: var(--green);
+  border: var(--line); border-radius: 2px;
+  white-space: nowrap;
+}
+.arriving__text {
+  margin: 0;
+  font-family: var(--font-serif); font-weight: 900;
+  font-size: clamp(22px, 2.2vw + 12px, 32px); line-height: 1.4; letter-spacing: .08em;
+  color: var(--ink);
+}
+.arriving__num {
+  display: inline-block; padding: 0 .15em;
+  font-size: 1.35em; font-style: normal; color: var(--green);
+  background: linear-gradient(transparent 62%, var(--yellow-soft) 62%);
+}
+.arriving__dots {
+  display: inline-block;
+  animation: arriving-dots 1.6s steps(4) infinite;
+}
+@keyframes arriving-dots {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 -10% 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arriving__dots { animation: none; }
+}
+
 /* 小標籤（kicker） */
 .kicker {
   font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
